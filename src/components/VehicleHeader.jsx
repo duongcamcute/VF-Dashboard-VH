@@ -200,9 +200,9 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
       <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
         <div className="h-10 w-10 md:h-12 md:w-12 rounded-full overflow-hidden shadow-md border border-gray-100/50 shrink-0">
           <img
-            src="/logo.png"
-            alt="VF9 Club"
-            className="w-full h-full object-cover"
+            src="/vinfast-logo.png"
+            alt="VinFast"
+            className="w-full h-full object-contain p-1"
           />
         </div>
         <div className="min-w-0 flex-1">
@@ -244,7 +244,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
         <button
           onClick={handleRefresh}
           disabled={vehicle.isRefreshing}
-          title="Refresh Data"
+          title="Làm mới dữ liệu"
           className="flex items-center gap-2 bg-white px-2 pr-3 h-9 rounded-full border border-gray-200 shadow-sm ml-1 hover:border-indigo-200 hover:text-indigo-600 transition-all-custom tap-active text-gray-500 cursor-pointer"
         >
           {/* Refresh Icon */}
@@ -267,7 +267,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
           {/* Time Display (Right) */}
           <div className="hidden md:flex flex-col items-start leading-none">
             <span className="text-[8px] opacity-70 uppercase font-bold tracking-wider mb-0.5">
-              Updated
+              Cập nhật
             </span>
             <span className="text-xs font-mono font-bold tabular-nums leading-none">
               {lastUpdatedTime}
@@ -279,7 +279,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
             {mqtt.status === "connected" ? (
               <>
                 <span className="text-[8px] text-green-600 uppercase font-bold tracking-wider mb-0.5">
-                  Live
+                  Trực tiếp
                 </span>
                 <span className="text-xs font-mono font-bold text-green-600 tabular-nums leading-none flex items-center gap-1">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
@@ -289,7 +289,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
             ) : mqtt.status === "connecting" ? (
               <>
                 <span className="text-[8px] text-amber-500 uppercase font-bold tracking-wider mb-0.5">
-                  Connecting
+                  Đang kết nối
                 </span>
                 <span className="text-xs font-mono font-bold text-amber-500 tabular-nums leading-none">
                   MQTT...
@@ -298,10 +298,10 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
             ) : (
               <>
                 <span className="text-[8px] text-red-400 uppercase font-bold tracking-wider mb-0.5">
-                  Offline
+                  Ngoại tuyến
                 </span>
                 <span className="text-xs font-mono font-bold text-red-400 tabular-nums leading-none">
-                  Disconnected
+                  Mất kết nối
                 </span>
               </>
             )}
@@ -328,7 +328,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                 d="M4 6h16M4 12h16M4 18h16"
               />
             </svg>
-            <span className="text-xs font-bold">Tools</span>
+            <span className="text-xs font-bold">Công cụ</span>
             <svg
               className={`w-3 h-3 transition-transform ${toolsOpen ? "rotate-180" : ""}`}
               fill="none"
@@ -374,9 +374,9 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-gray-900">Deep Scan</p>
+                    <p className="text-sm font-bold text-gray-900">Quét sâu</p>
                     <p className="text-[10px] text-gray-400">
-                      Full telemetry data
+                      Toàn bộ dữ liệu telemetry
                     </p>
                   </div>
                 </button>
@@ -407,10 +407,10 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-gray-900">
-                      Charging History
+                      Lịch sử sạc
                     </p>
                     <p className="text-[10px] text-gray-400">
-                      All charging sessions
+                      Tất cả phiên sạc
                     </p>
                   </div>
                 </button>
@@ -430,10 +430,10 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
             <p className="text-xs text-gray-400 mt-0.5 font-medium tracking-wide">
               {vehicle.userVehicleType
                 ? vehicle.userVehicleType
-                    .replace("ROLE_", "")
-                    .toLowerCase()
-                    .replace(/_/g, " ")
-                    .replace(/\b\w/g, (c) => c.toUpperCase())
+                  .replace("ROLE_", "")
+                  .toLowerCase()
+                  .replace(/_/g, " ")
+                  .replace(/\b\w/g, (c) => c.toUpperCase())
                 : ""}
             </p>
           </div>
@@ -468,7 +468,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                   {/* User Section */}
                   <div className="px-4 py-3 border-b border-gray-50 bg-gray-50/30">
                     <p className="text-[10px] font-extrabold text-blue-600 uppercase tracking-widest mb-1">
-                      Current User
+                      Người dùng
                     </p>
                     <div className="flex items-center gap-3">
                       <img
@@ -495,7 +495,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                   <div className="py-2">
                     <div className="px-4 py-1 mb-1">
                       <p className="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest">
-                        Your Vehicles
+                        Xe của bạn
                       </p>
                     </div>
 
@@ -582,7 +582,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                         d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                       />
                     </svg>
-                    About This App
+                    Giới thiệu
                   </button>
 
                   <button
@@ -602,7 +602,7 @@ export default function VehicleHeader({ onOpenCharging, onOpenTelemetry }) {
                         d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                       />
                     </svg>
-                    Sign Out
+                    Đăng xuất
                   </button>
                 </div>
               </>

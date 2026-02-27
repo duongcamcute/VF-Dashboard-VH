@@ -110,7 +110,7 @@ const formatValue = (value, fieldConfig) => {
     if (format === "boolean") {
       const boolVal =
         value === true || value === 1 || value === "1" || value === "true";
-      return boolVal ? trueLabel || "Yes" : falseLabel || "No";
+      return boolVal ? trueLabel || "Có" : falseLabel || "Không";
     }
 
     if (format === "enum" && enumMap) {
@@ -128,7 +128,7 @@ const formatValue = (value, fieldConfig) => {
         const remainMins = mins % 60;
         return `${hours}h ${remainMins}m`;
       }
-      return `${mins} min`;
+      return `${mins} phút`;
     }
 
     if (format === "coordinate") {
@@ -284,7 +284,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
     // Add OTHERS group for unmatched items
     groups["others"] = {
       id: "others",
-      label: "Other Parameters",
+      label: "Tham số khác",
       icon: "ellipsis",
       priority: 800,
       items: [],
@@ -349,7 +349,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
           actualValue !== undefined;
 
         return {
-          name: r.resourceName || r.alias || "Service Data",
+          name: r.resourceName || r.alias || "Dữ liệu dịch vụ",
           alias: r.alias,
           deviceKey: `${oid}/${iid}/${rid}`,
           value: hasData ? actualValue : null,
@@ -365,7 +365,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
       if (itemsWithData.length > 0) {
         groups["service_data"] = {
           id: "service_data",
-          label: "Service & Maintenance",
+          label: "Dịch vụ & Bảo trì",
           icon: "search",
           description: "Dữ liệu dịch vụ và bảo trì",
           priority: 900,
@@ -377,9 +377,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
       if (itemsWithoutData.length > 0) {
         groups["no_data"] = {
           id: "no_data",
-          label: "No Data Available",
+          label: "Không có dữ liệu",
           icon: "ellipsis",
-          description: "Aliases không có dữ liệu trả về",
+          description: "Alias không có dữ liệu trả về",
           priority: 1000,
           items: itemsWithoutData,
           fieldConfig: [],
@@ -403,9 +403,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
         if (!groups["no_data"]) {
           groups["no_data"] = {
             id: "no_data",
-            label: "No Data Available",
+            label: "Không có dữ liệu",
             icon: "ellipsis",
-            description: "Aliases không có dữ liệu trả về",
+            description: "Alias không có dữ liệu trả về",
             priority: 1000,
             items: [],
             fieldConfig: [],
@@ -554,7 +554,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                   d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
                 />
               </svg>
-              Deep Scan
+              Quét sâu
             </h2>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <span className="text-xs font-mono text-gray-500 uppercase tracking-tight bg-white/70 px-1.5 py-0.5 rounded border border-gray-200">
@@ -567,12 +567,12 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
               )}
               {groupedData.length > 0 && (
                 <span className="text-[10px] text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded font-bold">
-                  {groupedData.length} groups
+                  {groupedData.length} nhóm
                 </span>
               )}
               {vehicle.isScanning && filteredData.length > 0 && (
                 <span className="text-[10px] text-green-600 bg-green-100 px-1.5 py-0.5 rounded font-bold animate-pulse">
-                  Updating...
+                  Đang cập nhật...
                 </span>
               )}
             </div>
@@ -602,7 +602,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
           <div className="relative flex-1">
             <input
               type="text"
-              placeholder="Search by key or value..."
+              placeholder="Tìm theo khóa hoặc giá trị..."
               className="w-full pl-9 pr-4 py-2 bg-gray-100 border-transparent focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent rounded-lg text-sm transition-all outline-none"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -625,7 +625,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
             onClick={handleRefreshScan}
             disabled={vehicle.isScanning}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-sm font-bold rounded-lg shadow-md transition-all active:scale-95"
-            title="Refresh MQTT telemetry snapshot"
+            title="Làm mới dữ liệu MQTT"
           >
             <svg
               className={`w-4 h-4 ${vehicle.isScanning ? "animate-spin" : ""}`}
@@ -641,14 +641,14 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
               />
             </svg>
             <span className="hidden sm:inline">
-              {vehicle.isScanning ? "Refreshing..." : "Refresh"}
+              {vehicle.isScanning ? "Đang làm mới..." : "Làm mới"}
             </span>
           </button>
           <button
             onClick={handleExport}
             disabled={filteredData.length === 0}
             className="flex items-center gap-2 px-4 py-2 bg-indigo-50 hover:bg-indigo-100 disabled:bg-gray-100 text-indigo-600 disabled:text-gray-400 text-sm font-bold rounded-lg border border-indigo-100 transition-all active:scale-95"
-            title="Export to JSON"
+            title="Xuất ra JSON"
           >
             <svg
               className="w-4 h-4"
@@ -663,7 +663,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
               />
             </svg>
-            <span className="hidden sm:inline">Export</span>
+            <span className="hidden sm:inline">Xuất</span>
           </button>
         </div>
 
@@ -685,9 +685,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                 />
               </svg>
               <p className="font-medium">
-                {searchTerm ? "No results found" : "No telemetry data yet"}
+                {searchTerm ? "Không tìm thấy kết quả" : "Chưa có dữ liệu telemetry"}
               </p>
-              <p className="text-xs mt-1">MQTT data will appear as it arrives</p>
+              <p className="text-xs mt-1">Dữ liệu MQTT sẽ hiển thị khi nhận được</p>
             </div>
           ) : filteredData.length === 0 && vehicle.isScanning ? (
             <div className="flex flex-col items-center justify-center h-64 gap-4">
@@ -709,13 +709,13 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
               </div>
               <div className="text-center">
                 <p className="text-gray-900 font-bold">
-                  Loading telemetry...
+                  Đang tải dữ liệu telemetry...
                 </p>
                 <p className="text-gray-500 text-xs mt-1">
-                  Waiting for MQTT data...
+                  Đang chờ dữ liệu MQTT...
                 </p>
                 <p className="text-[10px] text-gray-400 mt-2">
-                  Data will appear progressively as it arrives
+                  Dữ liệu sẽ hiển thị dần khi nhận được
                 </p>
               </div>
             </div>
@@ -757,24 +757,22 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                       return (
                         <div
                           key={idx}
-                          className={`px-6 py-4 transition-colors group/row overflow-hidden ${
-                            valueStatus === "critical"
+                          className={`px-6 py-4 transition-colors group/row overflow-hidden ${valueStatus === "critical"
                               ? "bg-red-50 hover:bg-red-100/50"
                               : valueStatus === "warning"
                                 ? "bg-amber-50 hover:bg-amber-100/50"
                                 : "hover:bg-blue-50/30"
-                          }`}
+                            }`}
                         >
                           <div className="flex justify-between items-start gap-4">
                             <div className="min-w-0 flex-1">
                               <div className="flex-1 group/name flex items-center min-w-0">
                                 {valueStatus !== "normal" && (
                                   <span
-                                    className={`shrink-0 mr-2 ${
-                                      valueStatus === "critical"
+                                    className={`shrink-0 mr-2 ${valueStatus === "critical"
                                         ? "text-red-500"
                                         : "text-amber-500"
-                                    }`}
+                                      }`}
                                   >
                                     <svg
                                       className="w-4 h-4"
@@ -789,7 +787,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                                   {fieldConfig?.label ||
                                     item.name ||
                                     item.alias ||
-                                    "Unknown Parameter"}
+                                    "Tham số không xác định"}
                                 </p>
                                 {displayUnit && (
                                   <span className="shrink-0 text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded ml-2">
@@ -803,15 +801,14 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                                 </p>
                               </div>
                               <div
-                                className={`mt-2 text-sm font-semibold p-2 rounded border group/value ${
-                                  item.isCandidate || item.value === "No data"
+                                className={`mt-2 text-sm font-semibold p-2 rounded border group/value ${item.isCandidate || item.value === "No data"
                                     ? "text-gray-400 bg-gray-50 border-dashed border-gray-200 italic"
                                     : valueStatus === "critical"
                                       ? "text-red-700 bg-red-100/50 border-red-200"
                                       : valueStatus === "warning"
                                         ? "text-amber-700 bg-amber-100/50 border-amber-200"
                                         : "text-gray-800 bg-gray-100/50 border-gray-100"
-                                }`}
+                                  }`}
                               >
                                 <span className="truncate block">
                                   {item.isCandidate ? (
@@ -829,7 +826,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                                           d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                                         />
                                       </svg>
-                                      No telemetry data available
+                                      Không có dữ liệu telemetry
                                     </span>
                                   ) : (
                                     formattedValue
@@ -851,18 +848,18 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
         {/* Footer */}
         <div className="px-6 py-4 border-t border-gray-100 bg-gradient-to-r from-gray-50 to-blue-50 text-[10px] text-gray-500 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-3">
-            <span className="font-bold">{filteredData.length} parameters</span>
+            <span className="font-bold">{filteredData.length} tham số</span>
             <span className="text-gray-300">|</span>
-            <span>{groupedData.length} categories</span>
+            <span>{groupedData.length} danh mục</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-              Critical
+              Nguy hiểm
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 bg-amber-500 rounded-full"></span>
-              Warning
+              Cảnh báo
             </span>
           </div>
         </div>

@@ -30,10 +30,10 @@ export default function ChargingHistoryDrawer({ isOpen, onClose }) {
                   d="M13 10V3L4 14h7v7l9-11h-7z"
                 />
               </svg>
-              Charging History
+              Lịch sử sạc
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              All charging sessions from your VinFast account
+              Tất cả phiên sạc từ tài khoản VinFast của bạn
             </p>
           </div>
           <button

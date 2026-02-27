@@ -29,7 +29,7 @@ export default function MobileNav({ activeTab, onTabChange, onScan }) {
   const tabs = [
     {
       id: "vehicle",
-      label: "Vehicle",
+      label: "Xe",
       icon: (
         <svg viewBox="0 0 512 512" fill="currentColor">
           <g transform="translate(0, 512) scale(0.1, -0.1)">
@@ -43,7 +43,7 @@ export default function MobileNav({ activeTab, onTabChange, onScan }) {
     },
     {
       id: "energy_env",
-      label: "Energy",
+      label: "Năng lượng",
       icon: (
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -57,7 +57,7 @@ export default function MobileNav({ activeTab, onTabChange, onScan }) {
     },
     {
       id: "status",
-      label: "Status",
+      label: "Trạng thái",
       icon: (
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -71,7 +71,7 @@ export default function MobileNav({ activeTab, onTabChange, onScan }) {
     },
     {
       id: "location",
-      label: "Location",
+      label: "Vị trí",
       icon: (
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -109,7 +109,7 @@ export default function MobileNav({ activeTab, onTabChange, onScan }) {
       <button
         onClick={onScan}
         className="w-16 h-16 flex items-center justify-center bg-white/40 backdrop-blur-3xl border border-white/50 rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.12)] active:scale-90 active:bg-blue-100/50 transition-all duration-300 group"
-        title="Deep Scan"
+        title="Quét sâu"
       >
         <svg
           className="w-8 h-8 text-indigo-600 group-hover:text-indigo-800 transition-colors"

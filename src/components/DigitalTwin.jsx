@@ -162,36 +162,36 @@ export default function DigitalTwin() {
 
   // Door warnings with detail
   const openDoors = [];
-  if (data.door_fl) openDoors.push("Front Left");
-  if (data.door_fr) openDoors.push("Front Right");
-  if (data.door_rl) openDoors.push("Rear Left");
-  if (data.door_rr) openDoors.push("Rear Right");
+  if (data.door_fl) openDoors.push("Trước trái");
+  if (data.door_fr) openDoors.push("Trước phải");
+  if (data.door_rl) openDoors.push("Sau trái");
+  if (data.door_rr) openDoors.push("Sau phải");
   if (openDoors.length > 0) {
     warnings.push({
-      label: "Door Open",
+      label: "Cửa mở",
       detail: openDoors.join(", "),
     });
   }
 
   if (data.trunk_status) {
     warnings.push({
-      label: "Trunk Open",
-      detail: "Rear trunk is open",
+      label: "Cốp mở",
+      detail: "Cốp sau đang mở",
     });
   }
 
   if (data.hood_status) {
     warnings.push({
-      label: "Hood Open",
-      detail: "Front hood is open",
+      label: "Nắp ca-pô mở",
+      detail: "Ca-pô trước đang mở",
     });
   }
 
   // Central Lock: false means UNLOCKED (Warning)
   if (data.central_lock_status === false || data.is_locked === false) {
     warnings.push({
-      label: "Unlocked",
-      detail: "Vehicle is not locked",
+      label: "Chưa khóa",
+      detail: "Xe chưa được khóa",
     });
   }
 
@@ -227,12 +227,12 @@ export default function DigitalTwin() {
             {/* Odometer (Right) */}
             <div className="flex flex-col items-end leading-none shrink-0">
               <span className="text-[8px] md:text-[9px] font-bold text-blue-600 uppercase tracking-tighter mb-0.5">
-                Odometer
+                ODO
               </span>
               <div className="flex items-baseline gap-1 animate-in fade-in slide-in-from-right-4 duration-700 delay-300">
                 {data.vin &&
-                data.odometer !== null &&
-                data.odometer !== undefined ? (
+                  data.odometer !== null &&
+                  data.odometer !== undefined ? (
                   <>
                     <span className="text-base md:text-xl font-mono font-extrabold text-gray-700 tabular-nums">
                       {odo.integer}
@@ -288,7 +288,7 @@ export default function DigitalTwin() {
           {/* Row 3: Warranty Section (Existing, with reduced mt) */}
           <div className="mt-1.5 pt-1.5 border-t border-gray-100 flex flex-col gap-0.5 animate-in fade-in slide-in-from-left-4 duration-700 delay-500">
             <p className="text-[8px] md:text-[9px] font-bold text-gray-400 uppercase tracking-wider">
-              Warranty Expires
+              Hết bảo hành
             </p>
             <div className="flex items-center gap-2 text-xs font-bold text-gray-600 font-mono">
               <span
@@ -296,8 +296,8 @@ export default function DigitalTwin() {
               >
                 {data.warrantyExpirationDate
                   ? new Date(data.warrantyExpirationDate).toLocaleDateString(
-                      "vi-VN",
-                    )
+                    "vi-VN",
+                  )
                   : "N/A"}
               </span>
               <span className="text-gray-300">|</span>
@@ -340,7 +340,7 @@ export default function DigitalTwin() {
                     switchVehicle(allVehicles[prevIdx].vinCode);
                   }}
                   className="p-2.5 md:p-3 rounded-full bg-white/90 backdrop-blur-sm border border-gray-200 shadow-lg text-gray-400 hover:text-blue-600 hover:bg-white hover:scale-110 active:scale-90 transition-all"
-                  title="Previous Vehicle"
+                  title="Xe trước"
                 >
                   <svg
                     className="w-5 h-5 md:w-6 md:h-6"
@@ -371,7 +371,7 @@ export default function DigitalTwin() {
                     switchVehicle(allVehicles[nextIdx].vinCode);
                   }}
                   className="p-2.5 md:p-3 rounded-full bg-white/90 backdrop-blur-sm border border-gray-200 shadow-lg text-gray-400 hover:text-blue-600 hover:bg-white hover:scale-110 active:scale-90 transition-all"
-                  title="Next Vehicle"
+                  title="Xe tiếp theo"
                 >
                   <svg
                     className="w-5 h-5 md:w-6 md:h-6"
@@ -395,13 +395,12 @@ export default function DigitalTwin() {
                   <button
                     key={v.vinCode}
                     onClick={() => switchVehicle(v.vinCode)}
-                    className={`transition-all duration-300 rounded-full ${
-                      idx === currentIndex
+                    className={`transition-all duration-300 rounded-full ${idx === currentIndex
                         ? "w-6 h-2 bg-gray-800"
                         : "w-2 h-2 bg-gray-300 hover:bg-gray-500"
-                    }`}
+                      }`}
                     title={
-                      v.customizedVehicleName || v.vehicleName || "Vehicle"
+                      v.customizedVehicleName || v.vehicleName || "Xe"
                     }
                   />
                 ))}
@@ -449,28 +448,28 @@ export default function DigitalTwin() {
         <TireCard
           pressure={data.tire_pressure_fr}
           temp={data.tire_temp_fr}
-          label="FRONT RIGHT"
+          label="TRƯỚC PHẢI"
           positionClass="top-[25%] left-[1%] md:left-[8%]"
         />
 
         <TireCard
           pressure={data.tire_pressure_rr}
           temp={data.tire_temp_rr}
-          label="REAR RIGHT"
+          label="SAU PHẢI"
           positionClass="top-[25%] right-[1%] md:right-[8%]"
         />
 
         <TireCard
           pressure={data.tire_pressure_fl}
           temp={data.tire_temp_fl}
-          label="FRONT LEFT"
+          label="TRƯỚC TRÁI"
           positionClass="bottom-[8%] md:bottom-[2%] left-[2%] md:left-[8%]"
         />
 
         <TireCard
           pressure={data.tire_pressure_rl}
           temp={data.tire_temp_rl}
-          label="REAR LEFT"
+          label="SAU TRÁI"
           positionClass="bottom-[8%] md:bottom-[2%] right-[2%] md:right-[8%]"
         />
       </div>
@@ -560,7 +559,7 @@ export default function DigitalTwin() {
                   d="M5 13l4 4L19 7"
                 />
               </svg>
-              Ready
+              Sẵn sàng
             </span>
           )}
         </div>

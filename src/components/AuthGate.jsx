@@ -12,15 +12,15 @@ export default function AuthGate() {
           <div className="w-20 h-20 rounded-full border-4 border-gray-100 border-t-blue-600 animate-spin shadow-inner"></div>
           <div className="absolute inset-0 flex items-center justify-center">
             <img
-              src="/logo.png"
+              src="/vinfast-logo.png"
               className="w-10 h-10 object-contain"
-              alt="Logo"
+              alt="VinFast"
             />
           </div>
         </div>
         <div className="flex flex-col items-center space-y-1">
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] animate-pulse">
-            Authenticating
+            Đang xác thực
           </p>
           <div className="flex gap-1">
             <div className="w-1 h-1 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.3s]"></div>

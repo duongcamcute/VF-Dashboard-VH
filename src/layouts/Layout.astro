@@ -6,8 +6,8 @@ interface Props {
 }
 
 const {
-	title = "VinFast Dashboard — Real-time EV Telemetry",
-	description = "Open-source real-time dashboard for VinFast electric vehicles. Live battery, TPMS, charging history, GPS location, and Digital Twin via MQTT telemetry. Built by VF9 Club Vietnam.",
+	title = "VinFast Dashboard — Bảng điều khiển xe điện thời gian thực",
+	description = "Bảng điều khiển mã nguồn mở cho xe điện VinFast. Pin, áp suất lốp, lịch sử sạc, GPS và Bản sao kỹ thuật số qua MQTT.",
 	ogImage = "/og-image.png",
 } = Astro.props;
 
@@ -17,7 +17,7 @@ const ogImageURL = new URL(ogImage, "https://dashboard.vf9.club").href;
 import '../styles/global.css';
 ---
 
-<html lang="en">
+<html lang="vi">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -27,7 +27,7 @@ import '../styles/global.css';
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalURL.href} />
 		<meta name="robots" content="index, follow" />
-		<meta name="author" content="VF9 Club Vietnam" />
+		<meta name="author" content="VinFast Community" />
 		<meta name="keywords" content="VinFast, dashboard, EV, electric vehicle, telemetry, MQTT, battery, TPMS, VF9, VF8, VF7, VF6, VF5, VF3, charging history, digital twin, open source" />
 
 		<!-- Open Graph (Facebook, LinkedIn, etc.) -->
@@ -53,7 +53,7 @@ import '../styles/global.css';
 		<meta name="theme-color" content="#ffffff" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-		<meta name="apple-mobile-web-app-title" content="VF Dashboard" />
+		<meta name="apple-mobile-web-app-title" content="VinFast Dashboard" />
 
 		<!-- Favicons -->
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -79,8 +79,8 @@ import '../styles/global.css';
 			},
 			"author": {
 				"@type": "Organization",
-				"name": "VF9 Club Vietnam",
-				"url": "https://vf9.club"
+				"name": "VinFast Community",
+				"url": "https://vinfast.vn"
 			},
 			"screenshot": ogImageURL,
 			"featureList": [
